@@ -388,6 +388,89 @@ select.inp option{background:#141310}
 @media (max-width:560px){.row2{grid-template-columns:minmax(0,1fr)}.dlg form{padding:16px}.reg .ch{flex-wrap:wrap}}
 .foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--hair);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-3)}
 
+/* ============ FILTRO DE BASE ============ */
+.main[data-page="filtro"] .filters,.main[data-page="filtro"] .top-r,.main[data-page="filtro"] .ex-only{display:none}
+.g-fb{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}
+.fb-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.seg.sm button{height:32px;padding:0 11px;font-size:12.5px}
+.seg.sm{padding:2px;border-radius:11px;border:1px solid var(--hair);background:#0f0e0c}
+.cq .drop{padding:22px 14px}
+.bdg{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px 3px 7px;border-radius:999px;border:1px solid}
+.bdg svg{width:13px;height:13px;flex-shrink:0}
+.bdg.ok{color:var(--good);border-color:rgba(47,184,90,.35);background:rgba(47,184,90,.08)}
+.bdg.no{color:var(--warn);border-color:rgba(250,178,25,.35);background:rgba(250,178,25,.07)}
+.tb td .sub2{display:block;font-size:11.5px;color:var(--ink-3);margin-top:3px;font-weight:400}
+.tb td.l{text-align:left}
+.tb .mini{border:1px solid var(--hair);background:none;color:var(--ink-2);border-radius:8px;padding:4px 9px;font-size:11.5px;margin-left:8px}
+.tb .mini:hover{border-color:rgba(226,192,106,.5);color:var(--gold)}
+.tb .mini[disabled]{opacity:.5;cursor:progress}
+.aviso{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:11px 12px;border-radius:11px;font-size:12.5px;line-height:1.45;border:1px solid var(--hair);background:var(--surface)}
+.aviso svg{width:17px;height:17px;flex-shrink:0;margin-top:1px}
+.aviso b{font-weight:700}
+.aviso.ok{border-color:rgba(47,184,90,.35)}.aviso.ok svg{color:var(--good)}
+.aviso.warn{border-color:rgba(250,178,25,.38)}.aviso.warn svg{color:var(--warn)}
+.aviso.info svg{color:var(--blue,#5b8fd9)}
+.aviso ul{margin:6px 0 0 16px;padding:0}.aviso li{margin-top:2px}
+.cq-k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.cq-k div{padding:10px 12px;border-radius:11px;background:var(--surface);border:1px solid var(--hair)}
+.cq-k span{display:block;font-size:11.5px;color:var(--ink-3)}
+.cq-k b{display:block;font-size:17px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.dlg.wide{width:min(720px,calc(100vw - 32px))}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pick{position:relative;cursor:pointer}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick span{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:#0f0e0c;color:var(--ink-2);font-weight:600;font-size:13px;transition:border-color .15s,background .15s,color .15s}
+.pick span::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--ink-3);transition:background .15s,border-color .15s}
+.pick input[type=checkbox]+span::before{border-radius:2px}
+.pick:hover span{border-color:rgba(226,192,106,.45);color:var(--ink)}
+.pick input:checked+span{border-color:rgba(226,192,106,.75);background:rgba(212,169,58,.12);color:var(--gold-hi)}
+.pick input:checked+span::before{background:var(--gold);border-color:var(--gold)}
+.pick input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.segm{margin-top:18px;padding:14px;border-radius:14px;border:1px solid var(--hair-gold);background:linear-gradient(180deg,rgba(212,169,58,.05),rgba(79,140,255,.03))}
+.segm-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.segm-h h3{font-size:14.5px;font-weight:700;color:var(--gold-hi)}
+.segm-h p{font-size:12px;color:var(--ink-3);margin-top:2px}
+.segm-b{margin-top:12px}
+.sw{position:relative;flex-shrink:0;cursor:pointer}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw-t{display:block;width:44px;height:26px;border-radius:999px;background:#2a2822;border:1px solid rgba(255,255,255,.12);position:relative;transition:background .2s}
+.sw-t::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--ink-2);transition:translate .2s,background .2s}
+.sw input:checked+.sw-t{background:rgba(212,169,58,.35);border-color:rgba(226,192,106,.7)}
+.sw input:checked+.sw-t::after{translate:18px 0;background:var(--gold-hi)}
+.sw input:focus-visible+.sw-t{outline:2px solid var(--gold);outline-offset:2px}
+.opbox{min-width:0;padding:11px;border-radius:12px;border:1px solid var(--hair);background:rgba(10,10,10,.5)}
+.opbox>b{display:block;font-size:12.5px;margin-bottom:8px}
+.drop.sm{padding:10px;flex-direction:row;justify-content:center;gap:8px;font-size:12.5px}
+.oplist{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.ofile{padding:8px 10px;border-radius:9px;background:var(--surface);border:1px solid var(--hair);font-size:12px;min-width:0}
+.ofile .of-h{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.ofile .of-h b{font-weight:600;overflow-wrap:anywhere}
+.ofile .of-h button{border:0;background:none;color:var(--ink-3);font-size:16px;line-height:1;padding:0 2px}
+.ofile .of-h button:hover{color:var(--bad)}
+.ofile .of-m{color:var(--ink-3);margin-top:3px}
+.ofile .of-c{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin-top:6px}
+.ofile select{width:100%;height:30px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:#0f0e0c;color:var(--ink);font-size:12px;padding:0 6px}
+.ofile label span{display:block;font-size:10.5px;color:var(--ink-3);margin-bottom:2px;letter-spacing:.04em;text-transform:uppercase}
+.segm .chk{margin-top:12px}
+.segm .chk em{font-style:normal;color:var(--ink-3)}
+.out.cross{margin-top:12px;height:38px;padding:0 16px;font-size:13px;font-weight:600;color:var(--gold);border-color:rgba(226,192,106,.45)}
+.out.cross:hover{background:rgba(212,169,58,.08)}
+.out.cross[disabled]{opacity:.6;cursor:progress}
+.crx{margin-top:12px;border-radius:12px;border:1px solid var(--hair);overflow:hidden}
+.crow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border-top:1px solid var(--grid);font-size:12.5px}
+.crow:first-child{border-top:0}
+.crow input{width:16px;height:16px;accent-color:var(--gold-mid)}
+.crow .mtag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:1px 6px;border-radius:5px;margin-right:6px;background:rgba(255,255,255,.06);color:var(--ink-2)}
+.crow .mtag.at{background:rgba(91,143,217,.16);color:#8fb6ff}
+.crow .q{font-weight:700;font-variant-numeric:tabular-nums}
+.crow small{display:block;color:var(--ink-3);font-size:11.5px;margin-top:1px}
+.crow.h{background:rgba(255,255,255,.025);font-size:11.5px;color:var(--ink-3);grid-template-columns:minmax(0,1fr) auto}
+.crx-f{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;border-top:1px solid var(--axis);background:rgba(212,169,58,.05)}
+.crx-f .fin{font-size:13px}.crx-f .fin b{font-size:17px;color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.crx-f .out{height:34px;padding:0 12px}
+@media (max-width:1180px){.g-fb{grid-template-columns:minmax(0,1fr)}.g-fb .cq{order:-1}}
+@media (max-width:560px){.hide-sm{display:none}.fb-tools .sel{flex:1 1 140px}.ofile .of-c{grid-template-columns:minmax(0,1fr)}}
+
 /* ============ RESPONSIVO ============ */
 @media (max-width:1180px){.kpis.k5{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:1080px){.g2,.g2.wide{grid-template-columns:minmax(0,1fr)}.kpis.k5{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -467,6 +550,7 @@ select.inp option{background:#141310}
       <span class="ink" aria-hidden="true"></span>
       <button type="button" data-page="metricas" aria-current="page">Métricas</button>
       <button type="button" data-page="campanhas">Campanhas</button>
+      <button type="button" data-page="filtro">Filtro<span class="hide-sm"> de base</span></button>
     </nav>
     <div class="tb-r">
       <span class="clock" id="clock" aria-hidden="true"></span>
@@ -540,9 +624,33 @@ select.inp option{background:#141310}
       </div>
     </section>
 
+    <!-- ============ PÁGINA 3 · FILTRO DE BASE ============ -->
+    <section class="page" id="pg-filtro" aria-labelledby="ttl" hidden>
+      <div class="kpis" id="dpKpis"></div>
+      <div class="g-fb">
+        <div class="card reg">
+          <div class="ch"><div><h3>Campanhas feitas</h3><p>todo disparo de CRM registrado · GOL e FRESCO</p></div>
+            <button type="button" class="btn-add" id="dpAdd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Adicionar campanha</button></div>
+          <div class="fb-tools" role="toolbar" aria-label="Filtrar campanhas feitas">
+            <div class="seg sm" id="dpCasa"><button type="button" data-v="" aria-pressed="true">Todas as casas</button><button type="button" data-v="GOL" aria-pressed="false">GOL</button><button type="button" data-v="FRESCO" aria-pressed="false">FRESCO</button></div>
+            <label class="sel"><span>Disparo</span><select id="dpTipo"><option value="">Todos</option><option>SMS</option><option>Ligação</option><option>WhatsApp</option></select></label>
+            <label class="sel"><span>Base</span><select id="dpFil"><option value="">Todas</option><option value="1">Filtrada</option><option value="0">Não filtrada</option></select></label>
+          </div>
+          <div id="dpBody"></div>
+        </div>
+        <div class="card cq">
+          <div class="ch"><div><h3>Consultar base</h3><p>antes de disparar: veja se esta base já foi usada e se está filtrada</p></div></div>
+          <label class="drop" id="cqDrop"><input type="file" id="cqFile" class="sr" accept=".csv,.txt,.xlsx,.xls">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <span><b>Escolher a base</b> ou arraste aqui</span><small>CSV ou Excel · o arquivo é lido só no seu navegador</small></label>
+          <div id="cqOut" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
     <footer class="foot">
       <span><span data-brand-plain></span> · <span data-brand-sub></span> · painel de visualização</span>
-      <span>Dados de exemplo — trocar pela base real da operação</span>
+      <span class="ex-only">Dados de exemplo — trocar pela base real da operação</span>
     </footer>
   </main>
 </div>
@@ -600,6 +708,68 @@ select.inp option{background:#141310}
     </div>
     <div class="lg-err" id="addErr" role="alert" aria-live="assertive"></div>
     <div class="dlg-f"><button type="button" class="out" data-close>Cancelar</button><button type="submit" class="btn-gold sm" id="addSave">Salvar campanha</button></div>
+  </form>
+</dialog>
+
+<!-- filtro de base: adicionar campanha (disparo) -->
+<dialog class="dlg wide" id="dpDlg" aria-labelledby="dpTitle">
+  <form id="dpForm" novalidate>
+    <div class="dlg-h"><div><div class="cn">Filtro de base · disparo</div><h2 id="dpTitle">Adicionar campanha</h2></div><button type="button" class="x" data-close aria-label="Fechar">×</button></div>
+    <fieldset class="fs"><legend>Responsáveis pela campanha</legend>
+      <div class="picks" id="dpResp">
+        <label class="pick"><input type="checkbox" value="Bekas"><span>Bekas</span></label>
+        <label class="pick"><input type="checkbox" value="Lipe"><span>Lipe</span></label>
+        <label class="pick"><input type="checkbox" value="Brunão"><span>Brunão</span></label>
+      </div>
+    </fieldset>
+    <label class="fld"><span>Nome da campanha</span><input class="inp" id="dpNome" maxlength="120" autocomplete="off" required></label>
+    <div class="row2">
+      <fieldset class="fs"><legend>Casa de destino</legend>
+        <div class="picks" id="dpCasaF">
+          <label class="pick"><input type="radio" name="dpCasa" value="GOL"><span>GOL</span></label>
+          <label class="pick"><input type="radio" name="dpCasa" value="FRESCO"><span>FRESCO</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="fs"><legend>Tipo de disparo</legend>
+        <div class="picks" id="dpTipoF">
+          <label class="pick"><input type="radio" name="dpTipo" value="SMS"><span>SMS</span></label>
+          <label class="pick"><input type="radio" name="dpTipo" value="Ligação"><span>Ligação</span></label>
+          <label class="pick"><input type="radio" name="dpTipo" value="WhatsApp"><span>WhatsApp</span></label>
+        </div>
+      </fieldset>
+    </div>
+    <label class="fld"><span>Data do disparo</span><input type="date" class="inp" id="dpData" required></label>
+    <div class="fld"><span>Arquivo da base <em>(CSV ou XLSX)</em></span>
+      <label class="drop" id="dpDrop"><input type="file" id="dpBase" class="sr" accept=".csv,.txt,.xlsx,.xls">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+        <span><b>Importar base</b> ou arraste aqui</span><small>CSV ou Excel · até 50 MB</small></label>
+      <div class="finfo" id="dpInfo" hidden></div>
+      <div id="dpAviso" aria-live="polite"></div>
+    </div>
+
+    <section class="segm" id="dpSeg" aria-labelledby="dpSegT">
+      <div class="segm-h">
+        <div><h3 id="dpSegT">Segmentar base</h3><p>envie as métricas de cada operação e cruze com as ações ativas antes de disparar</p></div>
+        <label class="sw"><input type="checkbox" id="dpSegOn"><span class="sw-t" aria-hidden="true"></span><span class="sr">Segmentar base</span></label>
+      </div>
+      <div class="segm-b" id="dpSegB" hidden>
+        <div class="row2">
+          <div class="opbox" data-op="GOL"><b>Métricas · GOL</b>
+            <label class="drop sm"><input type="file" class="sr" accept=".csv,.txt,.xlsx,.xls" multiple><span><b>Enviar arquivos</b></span><small>CSV ou Excel</small></label>
+            <div class="oplist"></div></div>
+          <div class="opbox" data-op="FRESCO"><b>Métricas · FRESCO</b>
+            <label class="drop sm"><input type="file" class="sr" accept=".csv,.txt,.xlsx,.xls" multiple><span><b>Enviar arquivos</b></span><small>CSV ou Excel</small></label>
+            <div class="oplist"></div></div>
+        </div>
+        <label class="chk"><input type="checkbox" id="dpAtivas" checked> <span>Cruzar com as ações ativas <em id="dpAtivasN"></em></span></label>
+        <button type="button" class="out cross" id="dpCruzar">Cruzar base</button>
+        <div id="dpRes" aria-live="polite"></div>
+        <p class="note">As planilhas de métricas são lidas só no seu navegador e não são salvas. Fica registrado apenas o resumo do filtro (quantidades).</p>
+      </div>
+    </section>
+
+    <div class="lg-err" id="dpErr" role="alert" aria-live="assertive"></div>
+    <div class="dlg-f"><button type="button" class="out" data-close>Cancelar</button><button type="submit" class="btn-gold sm" id="dpSave">Salvar campanha</button></div>
   </form>
 </dialog>
 
@@ -670,6 +840,7 @@ const WD = ["dom","seg","ter","qua","qui","sex","sáb"];
 const idxOf = iso => Math.round((new Date(iso + "T12:00:00") - D0) / 864e5);
 
 /* ---------- estado ---------- */
+const PAGES = ["metricas", "campanhas", "filtro"];
 const S0 = { page:"metricas", preset:"30", i0:N-30, i1:N-1, canal:"todos", metric:"res", sort:{k:"res", dir:-1} };
 let ST = Object.assign({}, S0);
 try { const sv = JSON.parse(localStorage.getItem("ig_view") || "null"); if (sv) Object.assign(ST, sv, {sort: Object.assign({}, S0.sort, sv.sort||{})}); } catch(e){}
@@ -679,6 +850,7 @@ function applyPreset(p){
   if (p === "all") { ST.i0 = 0; ST.i1 = N-1; }
   else if (p !== "custom") { const n = +p; ST.i1 = N-1; ST.i0 = Math.max(0, N-n); }
 }
+if (!PAGES.includes(ST.page)) ST.page = "metricas";
 if (ST.canal !== "todos" && !IG.canais.includes(ST.canal)) ST.canal = "todos";
 if (ST.preset !== "custom") applyPreset(ST.preset);
 ST.i0 = Math.max(0, Math.min(ST.i0, N-1)); ST.i1 = Math.max(ST.i0, Math.min(ST.i1, N-1));
@@ -1213,16 +1385,18 @@ $("#fCanal").addEventListener("change", e => { ST.canal = e.target.value; update
 function go(page, anim){
   ST.page = page; saveView();
   $$("[data-page]").forEach(b => { if (b.dataset.page === page) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
-  $("#ttl").textContent = page === "metricas" ? "Métricas" : "Campanhas";
+  $("#ttl").textContent = {metricas:"Métricas", campanhas:"Campanhas", filtro:"Filtro de base"}[page];
+  $("#main").dataset.page = page;
   const ant = go._ant; go._ant = page;
-  ["metricas","campanhas"].forEach(p => { const s = $("#pg-" + p); s.hidden = p !== page; s.classList.remove("show"); s.style.setProperty("--dx", ant && ant !== page ? (page === "campanhas" ? "48px" : "-48px") : "0px"); });
+  PAGES.forEach(p => { const s = $("#pg-" + p); s.hidden = p !== page; s.classList.remove("show"); s.style.setProperty("--dx", ant && ant !== page ? (PAGES.indexOf(page) > PAGES.indexOf(ant) ? "48px" : "-48px") : "0px"); });
   moveInk();
   hideTip(); render(anim !== false);
   if (page === "campanhas" && REG === null && !regBusy) loadReg();
+  if (page === "filtro" && DP === null && !dpBusy) loadDP();
   const s = $("#pg-" + page); void s.offsetWidth; s.classList.add("show");
 }
 $$("[data-page]").forEach(b => b.addEventListener("click", () => { if (ST.page !== b.dataset.page) { go(b.dataset.page); scrollTo({top:0, behavior: REDUCE ? "auto" : "smooth"}); } }));
-function render(anim){ ANIM = !!anim; syncFilters(); if (ST.page === "metricas") renderMetricas(anim); else renderCampanhas(anim); if (dwCamp) renderDrawer(false); }
+function render(anim){ ANIM = !!anim; syncFilters(); if (ST.page === "metricas") renderMetricas(anim); else if (ST.page === "filtro") renderFiltro(); else renderCampanhas(anim); if (dwCamp) renderDrawer(false); }
 function update(){ saveView(); render(true); }
 $("#upd").textContent = "Atualizado em " + dmy(idxOf(IG.atualizado));
 if (!IG.exemplo) $("#exChip").hidden = true;
@@ -1259,7 +1433,7 @@ function enter(name, anim){
 }
 function showLogin(){
   fechaMe(); $("#login").classList.remove("saindo"); go._ant = null;
-  if (dwCamp) closeDrawer(); if ($("#addDlg").open) $("#addDlg").close(); hideTip(); REG = null;
+  if (dwCamp) closeDrawer(); if ($("#addDlg").open) $("#addDlg").close(); if ($("#dpDlg").open) $("#dpDlg").close(); hideTip(); REG = null; DP = null; ATIVAS_CACHE.clear(); $("#cqOut").replaceChildren();
   $("#app").hidden = true; $("#login").hidden = false; $("#lgPass").value = ""; $("#lgUser").focus();
 }
 async function logout(){
@@ -1407,6 +1581,458 @@ fForm.addEventListener("submit", async e => {
     addErro(x && x.message === "sessao" ? "Sua sessão expirou. Saia e entre de novo para salvar." : "Não foi possível salvar a campanha. Verifique a conexão e tente de novo.");
   }
   btn.disabled = false; btn.textContent = "Salvar campanha";
+});
+
+/* =====================================================================
+   FILTRO DE BASE — registro de disparos (GOL / FRESCO) + segmentação
+   Tudo que é lista de contatos ou métrica é lido NO NAVEGADOR. Para o banco vão:
+   os dados da campanha, a base disparada (bucket privado) e o resumo do filtro.
+   ===================================================================== */
+const NORM = s => String(s == null ? "" : s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+const TIPO_NOME = {tel:"telefone", email:"e-mail", cpf:"CPF", id:"ID"};
+function parseCSV(txt){
+  txt = txt.replace(/^﻿/, "");
+  const nl = txt.indexOf("\n"), first = nl >= 0 ? txt.slice(0, nl) : txt, cnt = ch => first.split(ch).length - 1;
+  const dl = [";", ",", "\t", "|"].sort((a, b) => cnt(b) - cnt(a))[0];
+  const rows = []; let row = [], cur = "", q = false;
+  for (let i = 0; i < txt.length; i++) {
+    const c = txt[i];
+    if (q) { if (c === '"') { if (txt[i+1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; continue; }
+    if (c === '"' && !cur.trim()) { q = true; cur = ""; continue; }
+    if (c === dl) { row.push(cur.trim()); cur = ""; continue; }
+    if (c === "\n" || c === "\r") { if (c === "\r" && txt[i+1] === "\n") i++; row.push(cur.trim()); cur = ""; if (row.some(Boolean)) rows.push(row); row = []; continue; }
+    cur += c;
+  }
+  row.push(cur.trim()); if (row.some(Boolean)) rows.push(row);
+  return rows;
+}
+async function lerTabela(f){
+  const ext = (f.name.split(".").pop() || "").toLowerCase();
+  let rows;
+  if (ext === "xlsx" || ext === "xls") {
+    await carregaXLSX();
+    const wb = XLSX.read(await f.arrayBuffer(), {type:"array"}), ws = wb.Sheets[wb.SheetNames[0]];
+    rows = XLSX.utils.sheet_to_json(ws, {header:1, blankrows:false}).map(r => Array.from(r, c => String(c == null ? "" : c).trim())).filter(r => r.some(Boolean));
+  } else {
+    const buf = await f.arrayBuffer(); let txt = new TextDecoder("utf-8").decode(buf);
+    if (txt.includes("�")) txt = new TextDecoder("windows-1252").decode(buf);
+    rows = parseCSV(txt);
+  }
+  if (!rows.length) return {head:[], rows:[], cab:false};
+  const w = rows.slice(0, 200).reduce((m, r) => Math.max(m, r.length), 0), cab = ehCabecalho(rows[0]);
+  const head = Array.from({length:w}, (_, i) => (cab && rows[0][i]) || ("Coluna " + (i + 1)));
+  return {head, rows: cab ? rows.slice(1) : rows, cab};
+}
+function tipoColuna(nome, amostra){
+  const n = NORM(nome);
+  if (/cpf/.test(n)) return "cpf";
+  if (/e-?mail/.test(n)) return "email";
+  if (/(tel|cel|fone|phone|whats|zap|numero|msisdn|mobile)/.test(n)) return "tel";
+  if (/^(id|uid|user.?id|player.?id|id.?(do.?)?(jogador|usuario|cliente|player|user)|cliente.?id|customer.?id|login|username|usuario)$/.test(n)) return "id";
+  const vs = amostra.filter(Boolean); if (vs.length < 3) return null;
+  const share = fn => vs.filter(fn).length / vs.length;
+  if (share(v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) > .6) return "email";
+  if (share(v => /^\d{3}\.\d{3}\.\d{3}-\d{2}$/.test(v)) > .6) return "cpf";
+  if (share(v => { const d = v.replace(/\D/g, ""); return d.length >= 10 && d.length <= 13 && !/[^\d\s()+\-.]/.test(v); }) > .6) return "tel";
+  return null;
+}
+function chave(tipo, v){
+  v = String(v == null ? "" : v).trim(); if (!v) return null;
+  if (tipo === "email") { v = v.toLowerCase(); return /^[^@\s]+@[^@\s]+$/.test(v) ? "e:" + v : null; }
+  if (tipo === "cpf") { const d = v.replace(/\D/g, ""); return d.length >= 9 && d.length <= 11 ? "c:" + d.padStart(11, "0") : null; }
+  if (tipo === "tel") { let d = v.replace(/\D/g, ""); if (d.length >= 12 && d.startsWith("55")) d = d.slice(2); d = d.replace(/^0+/, ""); return d.length >= 10 && d.length <= 11 ? "t:" + d.slice(0, 2) + d.slice(-8) : null; }
+  return "i:" + NORM(v);
+}
+// colunas de contato de uma tabela: [{i, tipo}]
+function colunasChave(t){
+  const out = [];
+  t.head.forEach((h, i) => { const tp = tipoColuna(h, t.rows.slice(0, 60).map(r => r[i] || "")); if (tp) out.push({i, tipo: tp}); });
+  return out;
+}
+// base de contatos → chaves por linha
+function prepBase(t){
+  const cols = colunasChave(t);
+  const keys = t.rows.map(r => { const ks = []; for (const c of cols) { const k = chave(c.tipo, r[c.i]); if (k) ks.push(k); } return ks; });
+  return {t, cols, keys, validas: keys.filter(k => k.length).length};
+}
+async function hashDe(keys){
+  try {
+    const prim = [...new Set(keys.filter(k => k.length).map(k => k[0]))].sort().join("\n");
+    const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(prim));
+    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+  } catch(e) { return null; }
+}
+const NAO = new Set(["", "0", "0,00", "0.00", "false", "falso", "nao", "no", "n", "-", "—", "null", "none"]);
+const FLAG_RX = /(registro|cadastro|signup|ftd|primeiro.?dep|deposit|deposito|aposta|bet|login|saque|ggr|ngr)/;
+function colEvento(head){
+  const n = head.map(NORM);
+  let i = n.findIndex(h => /^(evento|event|eventos|tipo.?(de.?)?evento|acao|tipo|status|etapa|categoria|event.?name|nome.?do.?evento)$/.test(h));
+  if (i < 0) i = n.findIndex(h => /(evento|event)/.test(h));
+  return i;
+}
+const capit = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+// métricas de uma operação → Map(chave → Set(eventos))
+function prepMetricas(m){
+  const t = m.t, kc = m.keyCol, kt = m.keyTipo, mapa = new Map();
+  const evMode = m.evCol; // "auto" | "none" | índice
+  let evI = -1, flags = [];
+  if (evMode === "auto") { evI = colEvento(t.head); if (evI < 0) flags = t.head.map((h, i) => [i, h]).filter(([i, h]) => i !== kc && FLAG_RX.test(NORM(h))); }
+  else if (evMode !== "none") evI = +evMode;
+  for (const r of t.rows) {
+    const k = chave(kt, r[kc]); if (!k) continue;
+    let evs = [];
+    if (evI >= 0) { const v = String(r[evI] || "").trim(); evs.push(v ? capit(v.slice(0, 40)) : "Sem evento"); }
+    else if (flags.length) { for (const [i, h] of flags) if (!NAO.has(NORM(r[i]))) evs.push(capit(String(h).trim().slice(0, 40))); if (!evs.length) evs.push("Sem evento marcado"); }
+    else evs.push("Consta nas métricas");
+    let s = mapa.get(k); if (!s) mapa.set(k, s = new Set()); evs.forEach(e => s.add(e));
+  }
+  return mapa;
+}
+
+/* ---------- dados: disparos registrados ---------- */
+let DP = null, dpErr = false, dpBusy = false;
+const DPF = {casa:"", tipo:"", fil:""};
+async function loadDP(){
+  if (!sb) return; dpBusy = true; renderDP();
+  const { data, error } = await sb.from("glassy_disparos")
+    .select("id,nome,responsaveis,casa,tipo,data_disparo,status,base_caminho,base_nome,base_contatos,base_hash,filtrada,filtro,criado_em")
+    .order("data_disparo", {ascending:false}).order("criado_em", {ascending:false}).limit(1000);
+  dpBusy = false; if (error) dpErr = true; else { DP = data || []; dpErr = false; } renderDP();
+}
+const ICO_OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor"/><path d="M8 12.5l2.6 2.5L16 9.5" stroke="#0a0908" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICO_NO = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 8v5M12 16.5h.01"/><circle cx="12" cy="12" r="9"/></svg>';
+const ICO_INFO = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg>';
+function badgeFiltro(r){
+  const b = el("span", "bdg " + (r.filtrada ? "ok" : "no")); b.innerHTML = r.filtrada ? ICO_OK : ICO_NO; b.append(r.filtrada ? "Filtrada" : "Não filtrada"); return b;
+}
+function aviso(kind, titulo, texto, lista){
+  const a = el("div", "aviso " + kind); a.innerHTML = kind === "ok" ? ICO_OK : kind === "warn" ? ICO_NO : ICO_INFO;
+  const d = el("div"); d.append(el("b", null, titulo)); if (texto) d.append(document.createTextNode(" " + texto));
+  if (lista && lista.length) { const ul = el("ul"); lista.forEach(x => ul.append(el("li", null, x))); d.append(ul); }
+  a.append(d); return a;
+}
+const rotDisparo = r => r.nome + " (" + r.casa + " · " + r.tipo + " · " + dataBR(r.data_disparo) + ")";
+function renderDP(){
+  const body = $("#dpBody"); if (!body) return;
+  body.classList.toggle("loading", dpBusy && DP !== null);
+  // KPIs
+  const K = $("#dpKpis"), L = DP || [];
+  const kp = (lbl, v, x, i) => { const c = el("div", "card kpi rv" + (ANIM ? "" : " noan")); c.style.setProperty("--i", i); c.append(el("div", "lbl", lbl), el("div", "kv", v), el("div", "kx", x)); if (TILT) { c.classList.add("tilt3d"); tilt(c, 6); } return c; };
+  const fil = L.filter(r => r.filtrada).length, atv = L.filter(r => r.status === "ativa");
+  K.replaceChildren(
+    kp("Campanhas feitas", DP ? int(L.length) : "—", DP ? L.filter(r => r.casa === "GOL").length + " GOL · " + L.filter(r => r.casa === "FRESCO").length + " FRESCO" : "carregando…", 0),
+    kp("Ações ativas", DP ? int(atv.length) : "—", DP ? (atv.length ? "cruzadas no filtro de novas bases" : "nenhuma ação ativa agora") : "", 1),
+    kp("Bases filtradas", DP ? fil + " de " + L.length : "—", DP && L.length ? pct(fil / L.length) + " dos disparos" : "", 2),
+    kp("Contatos disparados", DP ? cmp(L.reduce((s, r) => s + (r.base_contatos || 0), 0)) : "—", DP ? "soma das bases registradas" : "", 3));
+  if (DP === null) { body.replaceChildren(el("div", "empty", dpErr ? "Não foi possível carregar as campanhas. Verifique a conexão e recarregue a página." : "Carregando campanhas feitas…")); return; }
+  const rows = L.filter(r => (!DPF.casa || r.casa === DPF.casa) && (!DPF.tipo || r.tipo === DPF.tipo) && (!DPF.fil || String(+r.filtrada) === DPF.fil));
+  if (!L.length) { body.replaceChildren(el("div", "empty", "Nenhuma campanha registrada ainda. Use “Adicionar campanha” para registrar o primeiro disparo.")); return; }
+  if (!rows.length) { body.replaceChildren(el("div", "empty", "Nenhuma campanha com estes filtros.")); return; }
+  const w = el("div", "tw"), t = el("table", "tb"), th = el("thead"), hr = el("tr");
+  ["Campanha", "Casa", "Disparo", "Data", "Base", "Filtro", "Status"].forEach((h, i) => { const c = el("th", null, h); c.scope = "col"; if (i) c.style.textAlign = "left"; hr.append(c); });
+  th.append(hr); t.append(th);
+  const tb = el("tbody");
+  rows.forEach(r => {
+    const tr = el("tr");
+    const c1 = el("td", "cn"); c1.append(el("b", null, r.nome), el("span", null, (r.responsaveis || []).join(", ")));
+    const c2 = el("td", "l", r.casa), c3 = el("td", "l", r.tipo), c4 = el("td", "l", dataBR(r.data_disparo));
+    const c5 = el("td", "l cn"); c5.append(el("b", null, r.base_contatos != null ? int(r.base_contatos) + " contatos" : "—"), el("span", null, r.base_nome || ""));
+    const c6 = el("td", "l"); c6.append(badgeFiltro(r));
+    const f = r.filtro || {};
+    if (r.filtrada && f.original != null) c6.append(el("span", "sub2", "−" + int(f.original - (f.final != null ? f.final : r.base_contatos || 0)) + " de " + int(f.original) + " removidos"));
+    const c7 = el("td", "l"); c7.append(statusEl(r.status));
+    const bt = el("button", "mini", r.status === "ativa" ? "Encerrar" : "Reativar"); bt.type = "button";
+    bt.setAttribute("aria-label", (r.status === "ativa" ? "Encerrar " : "Reativar ") + r.nome);
+    bt.addEventListener("click", () => mudaStatus(r, bt)); c7.append(bt);
+    tr.append(c1, c2, c3, c4, c5, c6, c7); tb.append(tr);
+  });
+  t.append(tb); w.append(t); body.replaceChildren(w);
+}
+async function mudaStatus(r, bt){
+  const novo = r.status === "ativa" ? "encerrada" : "ativa"; bt.disabled = true;
+  const { error } = await sb.from("glassy_disparos").update({status: novo}).eq("id", r.id);
+  if (error) { bt.disabled = false; toast("Não foi possível mudar o status. Tente de novo."); return; }
+  r.status = novo; ATIVAS_CACHE.delete(r.id); renderDP(); toast("“" + r.nome + "” " + (novo === "ativa" ? "reativada." : "encerrada."));
+}
+function renderFiltro(){
+  $("#periodo").replaceChildren(el("b", null, "Filtro de base"), document.createTextNode("  ·  registro e conferência dos disparos de CRM"));
+  renderDP();
+}
+$$("#dpCasa button").forEach(b => b.addEventListener("click", () => { DPF.casa = b.dataset.v; $$("#dpCasa button").forEach(x => x.setAttribute("aria-pressed", x === b)); renderDP(); }));
+$("#dpTipo").addEventListener("change", e => { DPF.tipo = e.target.value; renderDP(); });
+$("#dpFil").addEventListener("change", e => { DPF.fil = e.target.value; renderDP(); });
+
+/* ---------- bases das ações ativas (baixadas do bucket privado, só em memória) ---------- */
+const ATIVAS_CACHE = new Map();
+function chavesDaAtiva(r){
+  if (!ATIVAS_CACHE.has(r.id)) ATIVAS_CACHE.set(r.id, (async () => {
+    const { data, error } = await sb.storage.from("glassy-bases").download(r.base_caminho);
+    if (error || !data) throw error || new Error("download");
+    const p = prepBase(await lerTabela(new File([data], r.base_nome || "base.csv")));
+    const s = new Set(); p.keys.forEach(ks => ks.forEach(k => s.add(k))); return s;
+  })().catch(e => { ATIVAS_CACHE.delete(r.id); throw e; }));
+  return ATIVAS_CACHE.get(r.id);
+}
+async function cruzaAtivas(base, ignorar){
+  const atv = (DP || []).filter(r => r.status === "ativa" && r.base_caminho && r.id !== ignorar);
+  const out = [], falhas = [];
+  for (const r of atv) {
+    try { const s = await chavesDaAtiva(r); const idx = []; base.keys.forEach((ks, i) => { if (ks.some(k => s.has(k))) idx.push(i); }); out.push({r, idx}); }
+    catch(e) { falhas.push(r.nome); }
+  }
+  return {out, falhas};
+}
+// mesma base já registrada? (compara a impressão digital da lista de contatos)
+function baseConhecida(hash){
+  if (!hash || !DP) return null;
+  const igual = DP.find(r => r.base_hash === hash); if (igual) return {r: igual, tipo: igual.filtrada ? "filtrada" : "sem-filtro"};
+  const orig = DP.find(r => r.filtro && r.filtro.hash_original === hash); if (orig) return {r: orig, tipo: "original"};
+  return null;
+}
+function avisoConhecida(k){
+  if (!k) return aviso("info", "Base nova.", "Não consta em nenhum disparo registrado — ainda não passou pelo filtro.");
+  if (k.tipo === "filtrada") return aviso("ok", "Base filtrada.", "É exatamente a base disparada em " + rotDisparo(k.r) + ", que passou pelo filtro.");
+  if (k.tipo === "original") return aviso("warn", "Base original, sem filtro.", "Esta é a base de antes do filtro usada em " + rotDisparo(k.r) + ". Dispare a versão filtrada.");
+  return aviso("warn", "Base já disparada sem filtro.", "É a mesma base de " + rotDisparo(k.r) + ", registrada como não filtrada.");
+}
+
+/* ---------- consultar base ---------- */
+let cqSeq = 0;
+async function consulta(f){
+  const out = $("#cqOut"), seq = ++cqSeq; if (!f) return;
+  const ext = (f.name.split(".").pop() || "").toLowerCase();
+  if (!["csv", "txt", "xlsx", "xls"].includes(ext)) { out.replaceChildren(aviso("warn", "Formato não aceito.", "Envie a base em CSV ou Excel (.xlsx).")); return; }
+  out.replaceChildren(aviso("info", "Lendo " + f.name + "…", ""));
+  let base; try { base = prepBase(await lerTabela(f)); } catch(e) { if (seq === cqSeq) out.replaceChildren(aviso("warn", "Não foi possível ler o arquivo.", "Confira se é um CSV ou Excel válido.")); return; }
+  if (seq !== cqSeq) return;
+  if (!base.cols.length) { out.replaceChildren(aviso("warn", "Não achei a coluna de contato.", "A base precisa de uma coluna de telefone, e-mail, CPF ou ID com título na primeira linha.")); return; }
+  if (DP === null) await loadDP();
+  const hash = await hashDe(base.keys), conhecida = baseConhecida(hash);
+  const prim = new Set(); let dup = 0; base.keys.forEach(ks => { if (!ks.length) return; if (prim.has(ks[0])) dup++; else prim.add(ks[0]); });
+  const k = el("div", "cq-k"), kk = (l, v) => { const d = el("div"); d.append(el("span", null, l), el("b", null, v)); return d; };
+  k.append(kk("Contatos válidos", int(base.validas)), kk("Duplicados", int(dup)));
+  const nAt = (DP || []).filter(r => r.status === "ativa" && !(conhecida && conhecida.tipo !== "original" && conhecida.r.id === r.id)).length;
+  const at = el("div"); at.append(aviso("info", nAt ? "Cruzando com " + nAt + " ação(ões) ativa(s)…" : "Nenhuma ação ativa para cruzar.", ""));
+  out.replaceChildren(el("div", "finfo", null), avisoConhecida(conhecida), k, at);
+  const fi = out.firstChild; fi.append(el("div")); fi.firstChild.append(el("b", null, f.name), el("span", null, tamanho(f.size) + " · contato por " + [...new Set(base.cols.map(c => TIPO_NOME[c.tipo]))].join(", ")));
+  if (!nAt) return;
+  const { out: res, falhas } = await cruzaAtivas(base, conhecida && conhecida.tipo !== "original" ? conhecida.r.id : null);
+  if (seq !== cqSeq) return;
+  const com = res.filter(x => x.idx.length), uni = new Set(); com.forEach(x => x.idx.forEach(i => uni.add(i)));
+  const nodes = [];
+  if (uni.size) nodes.push(aviso("warn", int(uni.size) + " contato(s) já estão em ações ativas.", "Filtre a base antes de disparar:", com.map(x => x.r.nome + " — " + int(x.idx.length) + " contato(s)")));
+  else if (res.length) nodes.push(aviso("ok", "Nenhum contato desta base está nas ações ativas.", ""));
+  if (falhas.length) nodes.push(aviso("warn", "Não consegui abrir a base de:", falhas.join(", ")));
+  at.replaceChildren(...nodes);
+}
+$("#cqFile").addEventListener("change", e => { consulta(e.target.files[0]); e.target.value = ""; });
+const cqDrop = $("#cqDrop");
+["dragenter", "dragover"].forEach(ev => cqDrop.addEventListener(ev, e => { e.preventDefault(); cqDrop.classList.add("over"); }));
+["dragleave", "drop"].forEach(ev => cqDrop.addEventListener(ev, () => cqDrop.classList.remove("over")));
+cqDrop.addEventListener("drop", e => { e.preventDefault(); const f = e.dataTransfer && e.dataTransfer.files[0]; if (f) consulta(f); });
+
+/* ---------- adicionar campanha (disparo) ---------- */
+const dpDlg = $("#dpDlg"), dpForm = $("#dpForm");
+let DB_ = null;            // {file, base, hash}
+let OPS = {GOL: [], FRESCO: []};   // arquivos de métricas: {file, t, keyCol, keyTipo, evCol}
+let RES = null;            // resultado do cruzamento
+let semFiltroOk = false;
+function dpErro(msg, foco){ $("#dpErr").textContent = msg; if (foco) { const f = $(foco); if (f) f.focus(); } }
+function openDP(){
+  dpForm.reset(); DB_ = null; OPS = {GOL: [], FRESCO: []}; RES = null; semFiltroOk = false;
+  $("#dpInfo").hidden = true; $("#dpAviso").replaceChildren(); $("#dpErr").textContent = ""; $("#dpRes").replaceChildren();
+  $$("#dpSeg .oplist").forEach(l => l.replaceChildren()); $("#dpSegB").hidden = true; $("#dpData").value = hojeISO();
+  const eu = NORM($("[data-user]") ? $("[data-user]").textContent : "");
+  $$("#dpResp input").forEach(i => { i.checked = !!eu && eu.startsWith(NORM(i.value)); });
+  const nAt = (DP || []).filter(r => r.status === "ativa").length; $("#dpAtivasN").textContent = "(" + nAt + " ativa" + (nAt === 1 ? "" : "s") + ")";
+  botaoSalvar(); dpDlg.showModal(); $("#dpNome").focus();
+}
+$("#dpAdd").addEventListener("click", () => { if (DP === null && !dpBusy) loadDP(); openDP(); });
+$$("#dpDlg [data-close]").forEach(b => b.addEventListener("click", () => dpDlg.close()));
+function botaoSalvar(){ $("#dpSave").textContent = semFiltroOk ? "Salvar sem filtrar" : "Salvar campanha"; }
+$("#dpSegOn").addEventListener("change", e => { $("#dpSegB").hidden = !e.target.checked; });
+
+async function setDPBase(f){
+  $("#dpErr").textContent = ""; RES = null; $("#dpRes").replaceChildren(); semFiltroOk = false; botaoSalvar(); if (!f) return;
+  const ext = (f.name.split(".").pop() || "").toLowerCase();
+  if (!["csv", "txt", "xlsx", "xls"].includes(ext)) return dpErro("Formato não aceito. Envie a base em CSV ou Excel (.xlsx).");
+  if (f.size > 50 * 1048576) return dpErro("O arquivo passa de 50 MB. Divida a base em partes menores.");
+  if (!f.size) return dpErro("O arquivo está vazio.");
+  DB_ = {file: f, base: null, hash: null};
+  const info = $("#dpInfo"), mostra = txt => { const d = el("div"); d.append(el("b", null, f.name), el("span", null, tamanho(f.size) + " · " + txt));
+    const rm = el("button", null, "Remover"); rm.type = "button"; rm.addEventListener("click", () => { DB_ = null; RES = null; $("#dpBase").value = ""; info.hidden = true; $("#dpAviso").replaceChildren(); $("#dpRes").replaceChildren(); });
+    info.replaceChildren(d, rm); info.hidden = false; };
+  mostra("lendo contatos…"); $("#dpAviso").replaceChildren();
+  let base; try { base = prepBase(await lerTabela(f)); } catch(e) { if (DB_ && DB_.file === f) { mostra("não foi possível ler o arquivo"); } return; }
+  if (!DB_ || DB_.file !== f) return;
+  DB_.base = base;
+  if (!base.cols.length) { mostra(int(base.t.rows.length) + " linhas"); $("#dpAviso").replaceChildren(aviso("warn", "Não achei a coluna de contato.", "A base precisa de uma coluna de telefone, e-mail, CPF ou ID com título na primeira linha.")); return; }
+  mostra(int(base.validas) + " contatos · contato por " + [...new Set(base.cols.map(c => TIPO_NOME[c.tipo]))].join(", "));
+  if (DP === null) await loadDP();
+  DB_.hash = await hashDe(base.keys);
+  if (DB_.file === f) $("#dpAviso").replaceChildren(avisoConhecida(baseConhecida(DB_.hash)));
+}
+$("#dpBase").addEventListener("change", e => setDPBase(e.target.files[0]));
+function arrasta(zone, fn){
+  ["dragenter", "dragover"].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.add("over"); }));
+  ["dragleave", "drop"].forEach(ev => zone.addEventListener(ev, () => zone.classList.remove("over")));
+  zone.addEventListener("drop", e => { e.preventDefault(); const fs = e.dataTransfer ? [...e.dataTransfer.files] : []; if (fs.length) fn(fs); });
+}
+arrasta($("#dpDrop"), fs => setDPBase(fs[0]));
+
+// métricas por operação
+function renderOps(){
+  $$("#dpSeg .opbox").forEach(box => {
+    const op = box.dataset.op, list = box.querySelector(".oplist");
+    list.replaceChildren(...OPS[op].map((m, n) => {
+      const c = el("div", "ofile"), h = el("div", "of-h"), x = el("button", null, "×"); x.type = "button"; x.setAttribute("aria-label", "Remover " + m.file.name);
+      x.addEventListener("click", () => { OPS[op].splice(n, 1); RES = null; $("#dpRes").replaceChildren(); renderOps(); });
+      h.append(el("b", null, m.file.name), x); c.append(h);
+      if (!m.t) { c.append(el("div", "of-m", m.erro || "lendo…")); return c; }
+      c.append(el("div", "of-m", int(m.t.rows.length) + " linhas"));
+      const g = el("div", "of-c");
+      const l1 = el("label"); l1.append(el("span", null, "Contato"));
+      const s1 = el("select"); m.t.head.forEach((hh, i) => { const o = el("option", null, hh); o.value = i; s1.append(o); }); s1.value = m.keyCol;
+      s1.addEventListener("change", () => { m.keyCol = +s1.value; m.keyTipo = tipoColuna(m.t.head[m.keyCol], m.t.rows.slice(0, 60).map(r => r[m.keyCol] || "")) || "id"; RES = null; $("#dpRes").replaceChildren(); });
+      l1.append(s1);
+      const l2 = el("label"); l2.append(el("span", null, "Evento"));
+      const s2 = el("select"); [["auto", "Detectar"], ["none", "Só presença"]].concat(m.t.head.map((hh, i) => [String(i), hh])).forEach(([v, t]) => { const o = el("option", null, t); o.value = v; s2.append(o); }); s2.value = m.evCol;
+      s2.addEventListener("change", () => { m.evCol = s2.value; RES = null; $("#dpRes").replaceChildren(); });
+      l2.append(s2); g.append(l1, l2); c.append(g);
+      if (m.keyCol < 0 || !m.keyTipo) c.append(el("div", "of-m", "Escolha a coluna de contato."));
+      return c;
+    }));
+  });
+}
+async function addMetricas(op, files){
+  RES = null; $("#dpRes").replaceChildren(); $("#dpErr").textContent = "";
+  for (const f of files) {
+    const ext = (f.name.split(".").pop() || "").toLowerCase();
+    const m = {file: f, t: null, keyCol: -1, keyTipo: null, evCol: "auto"}; OPS[op].push(m); renderOps();
+    if (!["csv", "txt", "xlsx", "xls"].includes(ext)) { m.erro = "formato não aceito (use CSV ou Excel)"; renderOps(); continue; }
+    try {
+      m.t = await lerTabela(f);
+      const ks = colunasChave(m.t); const pref = ["tel", "email", "cpf", "id"].map(t => ks.find(k => k.tipo === t)).find(Boolean);
+      if (pref) { m.keyCol = pref.i; m.keyTipo = pref.tipo; }
+    } catch(e) { m.erro = "não foi possível ler o arquivo"; }
+    renderOps();
+  }
+}
+$$("#dpSeg .opbox").forEach(box => {
+  const inp = box.querySelector("input[type=file]"), zone = box.querySelector(".drop");
+  inp.addEventListener("change", () => { addMetricas(box.dataset.op, [...inp.files]); inp.value = ""; });
+  arrasta(zone, fs => addMetricas(box.dataset.op, fs));
+});
+
+// cruzamento
+$("#dpCruzar").addEventListener("click", async () => {
+  $("#dpErr").textContent = "";
+  if (!DB_ || !DB_.base) return dpErro("Importe a base da campanha antes de cruzar.", "#dpBase");
+  if (!DB_.base.cols.length) return dpErro("A base não tem coluna de contato reconhecida (telefone, e-mail, CPF ou ID).");
+  const mets = ["GOL", "FRESCO"].flatMap(op => OPS[op].filter(m => m.t && m.keyCol >= 0).map(m => ({op, m})));
+  const comAtivas = $("#dpAtivas").checked;
+  if (!mets.length && !comAtivas) return dpErro("Envie as métricas de pelo menos uma operação ou marque “Cruzar com as ações ativas”.");
+  const btn = $("#dpCruzar"); btn.disabled = true; btn.textContent = "Cruzando…";
+  try {
+    const base = DB_.base, G = [];
+    // 1) limpeza da própria base
+    const vistos = new Set(), dup = [], inval = [];
+    base.keys.forEach((ks, i) => { if (!ks.length) { inval.push(i); return; } if (ks.some(k => vistos.has(k))) dup.push(i); ks.forEach(k => vistos.add(k)); });
+    if (dup.length) G.push({tag:"Base", cls:"", rot:"Duplicados na própria base", sub:"mesmo contato repetido no arquivo", idx: dup, on: true});
+    if (inval.length) G.push({tag:"Base", cls:"", rot:"Sem contato válido", sub:"linhas sem telefone, e-mail, CPF ou ID reconhecível", idx: inval, on: true});
+    // 2) ações ativas
+    let falhas = [];
+    if (comAtivas) {
+      if (DP === null) await loadDP();
+      const r = await cruzaAtivas(base); falhas = r.falhas;
+      r.out.filter(x => x.idx.length).forEach(x => G.push({tag:"Ativa", cls:"at", rot: x.r.nome, sub: x.r.casa + " · " + x.r.tipo + " · " + dataBR(x.r.data_disparo) + " — já recebem esta ação", idx: x.idx, on: true}));
+    }
+    // 3) eventos das métricas de cada operação
+    const metricasResumo = [];
+    for (const op of ["GOL", "FRESCO"]) {
+      const lista = OPS[op].filter(m => m.t && m.keyCol >= 0); if (!lista.length) continue;
+      const mapa = new Map();
+      for (const m of lista) { metricasResumo.push({op, arquivo: m.file.name.slice(0, 80), linhas: m.t.rows.length});
+        prepMetricas(m).forEach((s, k) => { let t = mapa.get(k); if (!t) mapa.set(k, t = new Set()); s.forEach(e => t.add(e)); }); }
+      const porEv = new Map(), qualquer = [];
+      base.keys.forEach((ks, i) => { const evs = new Set(); ks.forEach(k => { const s = mapa.get(k); if (s) s.forEach(e => evs.add(e)); }); if (evs.size) { qualquer.push(i); evs.forEach(e => { let a = porEv.get(e); if (!a) porEv.set(e, a = []); a.push(i); }); } });
+      let evs = [...porEv.entries()].sort((a, b) => b[1].length - a[1].length);
+      if (evs.length > 12) { const resto = new Set(); evs.slice(11).forEach(([, a]) => a.forEach(i => resto.add(i))); evs = evs.slice(0, 11).concat([["Outros eventos", [...resto]]]); }
+      if (evs.length > 1) G.push({tag: op, cls:"", rot:"Qualquer evento nas métricas", sub: int(qualquer.length) + " contatos da base aparecem nas métricas da " + op, idx: qualquer, on: false});
+      evs.forEach(([e, a]) => G.push({tag: op, cls:"", rot: e, sub: "contatos da base com este evento na " + op, idx: a, on: false}));
+      if (!evs.length) G.push({tag: op, cls:"", rot:"Nenhum contato da base nas métricas", sub: "", idx: [], on: false});
+    }
+    RES = {G, total: base.t.rows.length, falhas, metricas: metricasResumo, ativas: comAtivas, file: DB_.file};
+    renderRes();
+  } catch(e) { dpErro("Não foi possível cruzar a base. Confira os arquivos e tente de novo."); }
+  btn.disabled = false; btn.textContent = "Cruzar base";
+});
+function removidosRES(){ const s = new Set(); RES.G.forEach(g => { if (g.on) g.idx.forEach(i => s.add(i)); }); return s; }
+function renderRes(){
+  const box = $("#dpRes"); if (!RES) { box.replaceChildren(); return; }
+  const rm = removidosRES(), fin = RES.total - rm.size;
+  const crx = el("div", "crx"), h = el("div", "crow h"); h.append(el("span", null, "Base importada · marque o que sai da base"), el("b", null, int(RES.total) + " linhas")); crx.append(h);
+  if (!RES.G.length) crx.append(Object.assign(el("div", "crow h"), {textContent: "Nada encontrado para remover: nenhum contato da base aparece nos cruzamentos."}));
+  RES.G.forEach(g => {
+    const row = el("label", "crow"), cb = el("input"); cb.type = "checkbox"; cb.checked = g.on; cb.disabled = !g.idx.length;
+    cb.addEventListener("change", () => { g.on = cb.checked; semFiltroOk = false; botaoSalvar(); renderRes(); });
+    const t = el("span"); const tg = el("span", "mtag " + g.cls, g.tag); t.append(tg, document.createTextNode(g.rot)); if (g.sub) t.append(el("small", null, g.sub));
+    row.append(cb, t, el("span", "q", int(g.idx.length))); crx.append(row);
+  });
+  const f = el("div", "crx-f"), fn = el("div", "fin"); fn.append(document.createTextNode("Base filtrada: "), el("b", null, int(fin)), document.createTextNode(" contatos" + (rm.size ? " (−" + int(rm.size) + ")" : "")));
+  const dl = el("button", "out", "Baixar base filtrada (CSV)"); dl.type = "button"; dl.addEventListener("click", () => { const b = csvFiltrado(); const a = el("a"); a.href = URL.createObjectURL(b.blob); a.download = b.nome; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
+  f.append(fn, dl); crx.append(f);
+  const nodes = [crx]; if (RES.falhas.length) nodes.push(aviso("warn", "Não consegui abrir a base de:", RES.falhas.join(", ")));
+  box.replaceChildren(...nodes);
+}
+const csvCel = v => { v = String(v == null ? "" : v); return /[";\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+function csvFiltrado(){
+  const base = DB_.base, rm = removidosRES(), linhas = [];
+  if (base.t.cab) linhas.push(base.t.head.map(csvCel).join(";"));
+  base.t.rows.forEach((r, i) => { if (!rm.has(i)) linhas.push(r.map(csvCel).join(";")); });
+  const nome = DB_.file.name.replace(/\.[^.]+$/, "") + "-filtrada.csv";
+  const keys = base.keys.filter((_, i) => !rm.has(i));
+  return {blob: new Blob(["﻿" + linhas.join("\r\n") + "\r\n"], {type: "text/csv;charset=utf-8"}), nome, n: base.t.rows.length - rm.size, keys, validas: keys.filter(k => k.length).length};
+}
+
+dpForm.addEventListener("submit", async e => {
+  e.preventDefault(); $("#dpErr").textContent = "";
+  const resp = $$("#dpResp input:checked").map(i => i.value), nome = $("#dpNome").value.trim();
+  const casa = (dpForm.querySelector('input[name=dpCasa]:checked') || {}).value, tipo = (dpForm.querySelector('input[name=dpTipo]:checked') || {}).value, data = $("#dpData").value;
+  if (!resp.length) return dpErro("Marque pelo menos um responsável pela campanha.", "#dpResp input");
+  if (nome.length < 2) return dpErro("Dê um nome à campanha (pelo menos 2 letras).", "#dpNome");
+  if (!casa) return dpErro("Escolha a casa de destino (GOL ou FRESCO).", "#dpCasaF input");
+  if (!tipo) return dpErro("Escolha o tipo de disparo.", "#dpTipoF input");
+  if (!data) return dpErro("Informe a data do disparo.", "#dpData");
+  if (!DB_) return dpErro("Importe o arquivo da base (CSV ou XLSX).", "#dpBase");
+  if (!DB_.base) return dpErro("Aguarde a leitura da base terminar.");
+  if (!DB_.base.cols.length) return dpErro("A base não tem coluna de contato reconhecida (telefone, e-mail, CPF ou ID).");
+  const filtrada = !!RES && RES.file === DB_.file;
+  if (!filtrada && !semFiltroOk) { semFiltroOk = true; botaoSalvar(); return dpErro("Esta base ainda não foi filtrada. Use “Segmentar base” → “Cruzar base”, ou clique em “Salvar sem filtrar” para registrar assim mesmo."); }
+  if (!sb) return dpErro("Sem conexão com o banco. Recarregue a página e tente de novo.");
+  const btn = $("#dpSave"); btn.disabled = true; btn.textContent = "Salvando…";
+  const id = crypto.randomUUID(); let caminho = null;
+  try {
+    const { data: { user } } = await sb.auth.getUser(); if (!user) throw new Error("sessao");
+    let arq, nomeArq, contatos, hash, filtro = null;
+    if (filtrada) {
+      const cf = csvFiltrado(); arq = new File([cf.blob], cf.nome, {type: "text/csv"}); nomeArq = cf.nome; contatos = cf.validas; hash = await hashDe(cf.keys);
+      filtro = { original: DB_.base.validas, final: cf.validas, linhas_original: RES.total, linhas_final: cf.n, hash_original: DB_.hash,
+        removidos: RES.G.filter(g => g.on && g.idx.length).slice(0, 30).map(g => ({grupo: (g.tag + " · " + g.rot).slice(0, 90), qtd: g.idx.length})),
+        metricas: RES.metricas.slice(0, 20), cruzou_ativas: RES.ativas };
+    } else { arq = DB_.file; nomeArq = DB_.file.name; contatos = DB_.base.validas; hash = DB_.hash; }
+    caminho = "disparos/" + id + "/" + nomeSeguro(nomeArq);
+    const up = await sb.storage.from("glassy-bases").upload(caminho, arq, {upsert:false, contentType: arq.type || "application/octet-stream"});
+    if (up.error) { caminho = null; throw up.error; }
+    const ins = await sb.from("glassy_disparos").insert({ id, nome, responsaveis: resp, casa, tipo, data_disparo: data, status: "ativa",
+      base_caminho: caminho, base_nome: nomeArq.slice(0, 200), base_contatos: contatos, base_bytes: arq.size, base_hash: hash, filtrada, filtro, criado_por: user.id });
+    if (ins.error) throw ins.error;
+    dpDlg.close(); toast("Campanha “" + nome + "” registrada" + (filtrada ? " com a base filtrada." : " (base não filtrada).")); loadDP();
+  } catch(x) {
+    if (caminho) { try { await sb.storage.from("glassy-bases").remove([caminho]); } catch(y){} }
+    dpErro(x && x.message === "sessao" ? "Sua sessão expirou. Saia e entre de novo para salvar." : "Não foi possível salvar a campanha. Verifique a conexão e tente de novo.");
+  }
+  btn.disabled = false; botaoSalvar();
 });
 
 /* ---------- relógio e menu da conta ---------- */
