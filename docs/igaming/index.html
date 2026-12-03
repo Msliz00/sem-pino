@@ -416,6 +416,14 @@ select.inp option{background:#141310}
 .cq-k span{display:block;font-size:11.5px;color:var(--ink-3)}
 .cq-k b{display:block;font-size:17px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
 .dlg.wide{width:min(720px,calc(100vw - 32px))}
+.fld>label>span{display:block;font-size:12px;font-weight:500;color:var(--ink-2);margin-bottom:6px}
+.inp.ta{height:auto;min-height:104px;padding:11px 14px;resize:vertical;line-height:1.5;font:inherit;color:var(--ink)}
+.cnt{margin-top:6px;font-size:11.5px;color:var(--ink-3);text-align:right;font-variant-numeric:tabular-nums}
+.cnt.warn{color:var(--warn)}
+.tb .copyrow td{padding:0 10px 14px;border-bottom:1px solid var(--grid);white-space:normal;text-align:left}
+.tb tr.temcopy td{border-bottom:0}
+.copybox{position:relative;padding:11px 12px;border-radius:10px;background:rgba(212,169,58,.05);border:1px solid var(--hair-gold);font-size:12.5px;line-height:1.55;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;font-variant-numeric:normal}
+.copybox small{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;white-space:normal}
 .picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .pick{position:relative;cursor:pointer}
 .pick input{position:absolute;opacity:0;width:1px;height:1px}
@@ -737,6 +745,10 @@ select.inp option{background:#141310}
           <label class="pick"><input type="radio" name="dpTipo" value="WhatsApp"><span>WhatsApp</span></label>
         </div>
       </fieldset>
+    </div>
+    <div class="fld"><label for="dpCopy"><span id="dpCopyL">Copy do disparo</span></label>
+      <textarea class="inp ta" id="dpCopy" maxlength="4000" rows="4" placeholder="Cole aqui o texto exato que vai ser disparado" required aria-describedby="dpCopyN"></textarea>
+      <div class="cnt" id="dpCopyN" aria-live="polite"></div>
     </div>
     <label class="fld"><span>Data do disparo</span><input type="date" class="inp" id="dpData" required></label>
     <div class="fld"><span>Arquivo da base <em>(CSV ou XLSX)</em></span>
@@ -1691,11 +1703,11 @@ function prepMetricas(m){
 
 /* ---------- dados: disparos registrados ---------- */
 let DP = null, dpErr = false, dpBusy = false;
-const DPF = {casa:"", tipo:"", fil:""};
+const DPF = {casa:"", tipo:"", fil:""}, COPY_ABERTA = new Set();
 async function loadDP(){
   if (!sb) return; dpBusy = true; renderDP();
   const { data, error } = await sb.from("glassy_disparos")
-    .select("id,nome,responsaveis,casa,tipo,data_disparo,status,base_caminho,base_nome,base_contatos,base_hash,filtrada,filtro,criado_em")
+    .select("id,nome,responsaveis,casa,tipo,copy,data_disparo,status,base_caminho,base_nome,base_contatos,base_hash,filtrada,filtro,criado_em")
     .order("data_disparo", {ascending:false}).order("criado_em", {ascending:false}).limit(1000);
   dpBusy = false; if (error) dpErr = true; else { DP = data || []; dpErr = false; } renderDP();
 }
@@ -1735,6 +1747,13 @@ function renderDP(){
   rows.forEach(r => {
     const tr = el("tr");
     const c1 = el("td", "cn"); c1.append(el("b", null, r.nome), el("span", null, (r.responsaveis || []).join(", ")));
+    let cr = null;
+    if (r.copy) {
+      const aberta = COPY_ABERTA.has(r.id), vb = el("button", "mini", aberta ? "Ocultar copy" : "Ver copy"); vb.type = "button"; vb.style.margin = "6px 0 0";
+      vb.setAttribute("aria-expanded", String(aberta)); vb.addEventListener("click", () => { if (COPY_ABERTA.has(r.id)) COPY_ABERTA.delete(r.id); else COPY_ABERTA.add(r.id); renderDP(); });
+      c1.append(el("br"), vb);
+      if (aberta) { cr = el("tr", "copyrow"); const td = el("td"); td.colSpan = 7; const bx = el("div", "copybox"); bx.append(el("small", null, "Copy · " + r.tipo), document.createTextNode(r.copy)); td.append(bx); cr.append(td); tr.classList.add("temcopy"); }
+    }
     const c2 = el("td", "l", r.casa), c3 = el("td", "l", r.tipo), c4 = el("td", "l", dataBR(r.data_disparo));
     const c5 = el("td", "l cn"); c5.append(el("b", null, r.base_contatos != null ? int(r.base_contatos) + " contatos" : "—"), el("span", null, r.base_nome || ""));
     const c6 = el("td", "l"); c6.append(badgeFiltro(r));
@@ -1744,7 +1763,7 @@ function renderDP(){
     const bt = el("button", "mini", r.status === "ativa" ? "Encerrar" : "Reativar"); bt.type = "button";
     bt.setAttribute("aria-label", (r.status === "ativa" ? "Encerrar " : "Reativar ") + r.nome);
     bt.addEventListener("click", () => mudaStatus(r, bt)); c7.append(bt);
-    tr.append(c1, c2, c3, c4, c5, c6, c7); tb.append(tr);
+    tr.append(c1, c2, c3, c4, c5, c6, c7); tb.append(tr); if (cr) tb.append(cr);
   });
   t.append(tb); w.append(t); body.replaceChildren(w);
 }
@@ -1845,10 +1864,26 @@ function openDP(){
   const eu = NORM($("[data-user]") ? $("[data-user]").textContent : "");
   $$("#dpResp input").forEach(i => { i.checked = !!eu && eu.startsWith(NORM(i.value)); });
   const nAt = (DP || []).filter(r => r.status === "ativa").length; $("#dpAtivasN").textContent = "(" + nAt + " ativa" + (nAt === 1 ? "" : "s") + ")";
-  botaoSalvar(); dpDlg.showModal(); $("#dpNome").focus();
+  contaCopy(); botaoSalvar(); dpDlg.showModal(); $("#dpNome").focus();
 }
 $("#dpAdd").addEventListener("click", () => { if (DP === null && !dpBusy) loadDP(); openDP(); });
 $$("#dpDlg [data-close]").forEach(b => b.addEventListener("click", () => dpDlg.close()));
+const GSM = "@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ !\"#¤%&'()*+,-./0123456789:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§¿abcdefghijklmnopqrstuvwxyzäöñüà", GSM_EXT = "^{}\\[~]|€";
+function contaCopy(){
+  const v = $("#dpCopy").value, tipo = (dpForm.querySelector('input[name=dpTipo]:checked') || {}).value, n = $("#dpCopyN");
+  $("#dpCopyL").textContent = tipo === "Ligação" ? "Copy da ligação (roteiro)" : tipo ? "Copy do " + tipo : "Copy do disparo";
+  if (!v) { n.textContent = ""; n.classList.remove("warn"); return; }
+  let txt = int(v.length) + " caracteres", warn = false;
+  if (tipo === "SMS") {
+    const chars = [...v], ucs = chars.some(c => !GSM.includes(c) && !GSM_EXT.includes(c));
+    const len = ucs ? chars.length : chars.reduce((s, c) => s + (GSM_EXT.includes(c) ? 2 : 1), 0);
+    const seg = ucs ? (len <= 70 ? 1 : Math.ceil(len / 67)) : (len <= 160 ? 1 : Math.ceil(len / 153));
+    txt += " · " + seg + " SMS" + (ucs ? " (com acentos como ã, õ, ç: até 70 caracteres por SMS)" : ""); warn = seg > 1;
+  }
+  n.textContent = txt; n.classList.toggle("warn", warn);
+}
+$("#dpCopy").addEventListener("input", contaCopy);
+$$("#dpTipoF input").forEach(i => i.addEventListener("change", contaCopy));
 function botaoSalvar(){ $("#dpSave").textContent = semFiltroOk ? "Salvar sem filtrar" : "Salvar campanha"; }
 $("#dpSegOn").addEventListener("change", e => { $("#dpSegB").hidden = !e.target.checked; });
 
@@ -2003,6 +2038,8 @@ dpForm.addEventListener("submit", async e => {
   if (nome.length < 2) return dpErro("Dê um nome à campanha (pelo menos 2 letras).", "#dpNome");
   if (!casa) return dpErro("Escolha a casa de destino (GOL ou FRESCO).", "#dpCasaF input");
   if (!tipo) return dpErro("Escolha o tipo de disparo.", "#dpTipoF input");
+  const copy = $("#dpCopy").value.trim();
+  if (!copy) return dpErro("Preencha a copy que vai ser disparada.", "#dpCopy");
   if (!data) return dpErro("Informe a data do disparo.", "#dpData");
   if (!DB_) return dpErro("Importe o arquivo da base (CSV ou XLSX).", "#dpBase");
   if (!DB_.base) return dpErro("Aguarde a leitura da base terminar.");
@@ -2024,7 +2061,7 @@ dpForm.addEventListener("submit", async e => {
     caminho = "disparos/" + id + "/" + nomeSeguro(nomeArq);
     const up = await sb.storage.from("glassy-bases").upload(caminho, arq, {upsert:false, contentType: arq.type || "application/octet-stream"});
     if (up.error) { caminho = null; throw up.error; }
-    const ins = await sb.from("glassy_disparos").insert({ id, nome, responsaveis: resp, casa, tipo, data_disparo: data, status: "ativa",
+    const ins = await sb.from("glassy_disparos").insert({ id, nome, responsaveis: resp, casa, tipo, copy, data_disparo: data, status: "ativa",
       base_caminho: caminho, base_nome: nomeArq.slice(0, 200), base_contatos: contatos, base_bytes: arq.size, base_hash: hash, filtrada, filtro, criado_por: user.id });
     if (ins.error) throw ins.error;
     dpDlg.close(); toast("Campanha “" + nome + "” registrada" + (filtrada ? " com a base filtrada." : " (base não filtrada).")); loadDP();
