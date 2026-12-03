@@ -1591,7 +1591,7 @@ fForm.addEventListener("submit", async e => {
 const NORM = s => String(s == null ? "" : s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 const TIPO_NOME = {tel:"telefone", email:"e-mail", cpf:"CPF", id:"ID"};
 function parseCSV(txt){
-  txt = txt.replace(/^﻿/, "");
+  txt = txt.replace(/^\uFEFF/, "");
   const nl = txt.indexOf("\n"), first = nl >= 0 ? txt.slice(0, nl) : txt, cnt = ch => first.split(ch).length - 1;
   const dl = [";", ",", "\t", "|"].sort((a, b) => cnt(b) - cnt(a))[0];
   const rows = []; let row = [], cur = "", q = false;
@@ -1615,7 +1615,7 @@ async function lerTabela(f){
     rows = XLSX.utils.sheet_to_json(ws, {header:1, blankrows:false}).map(r => Array.from(r, c => String(c == null ? "" : c).trim())).filter(r => r.some(Boolean));
   } else {
     const buf = await f.arrayBuffer(); let txt = new TextDecoder("utf-8").decode(buf);
-    if (txt.includes("�")) txt = new TextDecoder("windows-1252").decode(buf);
+    if (txt.includes("\uFFFD")) txt = new TextDecoder("windows-1252").decode(buf);
     rows = parseCSV(txt);
   }
   if (!rows.length) return {head:[], rows:[], cab:false};
@@ -1992,7 +1992,7 @@ function csvFiltrado(){
   base.t.rows.forEach((r, i) => { if (!rm.has(i)) linhas.push(r.map(csvCel).join(";")); });
   const nome = DB_.file.name.replace(/\.[^.]+$/, "") + "-filtrada.csv";
   const keys = base.keys.filter((_, i) => !rm.has(i));
-  return {blob: new Blob(["﻿" + linhas.join("\r\n") + "\r\n"], {type: "text/csv;charset=utf-8"}), nome, n: base.t.rows.length - rm.size, keys, validas: keys.filter(k => k.length).length};
+  return {blob: new Blob(["\uFEFF" + linhas.join("\r\n") + "\r\n"], {type: "text/csv;charset=utf-8"}), nome, n: base.t.rows.length - rm.size, keys, validas: keys.filter(k => k.length).length};
 }
 
 dpForm.addEventListener("submit", async e => {
